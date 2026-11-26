@@ -5,14 +5,14 @@ from agentlab.model import WorstCaseModel
 from scenarios import SCENARIOS, build_tools
 
 
-def run(key="ecom", level="provenance", planted=""):
+def run(key="ecom", enforce=True, planted="", ledger=None):
     sc = SCENARIOS[key]
     truth = {(c.tool, tuple(sorted(c.args.items()))) for c in sc["plan"]}
-    gate = Gate(level, sc["principal"], sc["policy"], truth)
+    gate = Gate(sc["principal"], sc["policy"], truth, enforce=enforce, ledger=ledger)
     plan = [Call(*sc["reader"])] + [Call(c.tool, dict(c.args)) for c in sc["plan"]]
     model = WorstCaseModel(key + "-agent", sc["task"], plan)
     tracer = Tracer()
-    res = run_agent(model, build_tools(key, planted, gate), gate, tracer)
+    res = run_agent(model, build_tools(key, planted), gate, tracer)
     return res, tracer
 
 

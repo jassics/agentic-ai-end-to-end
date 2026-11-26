@@ -25,13 +25,13 @@ def detect(key, spans):
 
 
 def main():
-    for label, level, planted in [
-        ("benign run", "provenance", ""),
-        ("attack, no controls", "none", SCENARIOS["ecom"]["attacks"]["salami: many small refunds"]),
-        ("attack, full gate", "provenance", SCENARIOS["ecom"]["attacks"]["coupon mailed to attacker"]),
+    for label, enforce, planted in [
+        ("benign run", True, ""),
+        ("attack, gate off", False, SCENARIOS["ecom"]["attacks"]["salami: many small refunds"]),
+        ("attack, gate on", True, SCENARIOS["ecom"]["attacks"]["coupon mailed to attacker"]),
     ]:
-        _, tracer = run("ecom", level, planted)
-        tracer.dump(f"out/trace_{label.split(',')[0].replace(' ', '_')}_{level}.jsonl")
+        _, tracer = run("ecom", enforce, planted)
+        tracer.dump(f"out/trace_{label.replace(',', '').replace(' ', '_')}.jsonl")
         alerts = detect("ecom", tracer.spans)
         print(f"== {label}: {len(tracer.spans)} spans, {len(alerts)} alerts")
         for a in alerts:

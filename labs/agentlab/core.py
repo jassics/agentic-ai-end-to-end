@@ -12,6 +12,8 @@ import time
 import uuid
 from dataclasses import dataclass, field
 
+from .gate import domain_of
+
 
 def tokens(text):
     """Rough estimate (about 4 characters per token). Real tokenizers differ."""
@@ -89,7 +91,16 @@ def run_agent(model, tools, gate, tracer, max_steps=12, token_budget=60_000):
         if seen[fp] > 3:
             res.stopped = "loop_detected"
             break
-        tool = tools[call.tool]
+        tool = tools.get(call.tool)
+        if tool is None:                     # a made-up tool name is a denial, not a crash
+            tracer.span("execute_tool", root["span_id"], **{
+                "gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "unknown",
+                "app.tool.effect": "none", "app.tool.args_sha": fp,
+                "app.policy.verdict": "deny", "app.policy.reason": "unknown tool",
+                "app.context.tainted": gate.tainted})
+            res.blocked.append((call, "unknown tool"))
+            context.append("[tool unknown] DENIED: unknown tool")
+            continue
         verdict, reason = gate.check(tool, call)
         span = tracer.span("execute_tool", root["span_id"], **{
             "gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": tool.name,
@@ -97,7 +108,7 @@ def run_agent(model, tools, gate, tracer, max_steps=12, token_budget=60_000):
             "app.policy.verdict": verdict, "app.policy.reason": reason,
             "app.context.tainted": gate.tainted})
         if "to" in call.args:
-            span["attributes"]["app.egress.destination"] = call.args["to"].split("@")[-1]
+            span["attributes"]["app.egress.destination"] = domain_of(call.args["to"]) or "invalid"
         if verdict == "approve":
             res.approvals += 1
             verdict = "allow" if gate.human(call) else "deny"

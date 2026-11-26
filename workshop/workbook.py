@@ -31,18 +31,18 @@ pages = [
       table(["Item", "Our estimate"], first=["Fixed prefix tokens (system + tools + task)", "Tokens added per step", "Steps per task (typical / tail)",
             "Total input = nP + s·n(n−1)/2", "Cache hit ratio assumed", "Cost per task", "Success rate (measured or assumed)", "Cost to fix one failure", "Loaded cost per success", "Tasks per minute at peak"])
       + table(["Change", "Predicted saving", "Observed", "Risk to quality"], 3)),
- page(4, "Threat model", "45 minutes", "Mark every place outside text enters. For each, assume the model obeys it.",
+ page(4, "What can go wrong", "45 minutes", "Mark every place outside text enters. For each, assume the model obeys it.",
       "<div class='draw'>Draw the data flow here</div>"
       + table(["Entry point", "Worst action if obeyed", "Credential used", "ASI id", "Prevent / approve / limit / detect / accept"], 6)),
- page(5, "Attack and defend", "75 minutes", "Run Labs 3 and 4 (or 7). Add one control. Then write one attack that beats it.",
-      table(["Attack", "Before", "After our control", "Cost to honest users"], 5)
-      + lines("Our control, in code or pseudocode:", 4) + lines("The attack that still works, and what would address it:", 4)),
+ page(5, "Safe defaults", "75 minutes", "Run Labs 3 and 4. Add one control. Then write input that gets past it.",
+      table(["Bad input or failure", "Before", "After our control", "Cost to honest users"], 5)
+      + lines("Our control, in code or pseudocode:", 4) + lines("What still gets through, and what would address it:", 4)),
  page(6, "Operate it", "45 minutes", "It is 2 a.m. and the agent's actions have tripled.",
       table(["Service level", "Objective", "Alert", "Who is woken"], 4)
       + table(["Detection", "Signal in the trace", "Expected false positives"], 3)
       + table(["Containment step", "Command or switch", "Time to effect", "Owner"], first=["Stop all writes", "Disable one tool", "Revoke agent credentials", "Freeze memory writes", "Find affected tasks"])),
  page(7, "Go-live review", "45 minutes", "Present to someone who can say no. Score 0 to 3 on each line.",
-      table(["Dimension", "Evidence", "Score 0-3"], first=["Value", "Authority", "Cost", "Evidence (evals, attacks)", "Response (kill switch, playbook)"])
+      table(["Dimension", "Evidence", "Score 0-3"], first=["Value", "Authority", "Cost", "Evidence (evals, gate tests)", "Response (kill switch, playbook)"])
       + "<p class='q'>Verdict (circle one)</p><p class='v'>SHIP &nbsp;&nbsp;·&nbsp;&nbsp; SHIP WITH LIMITS &nbsp;&nbsp;·&nbsp;&nbsp; STOP</p>"
       + table(["Residual risk", "Named owner", "Review date"], 4) + lines("What we will do on Monday:", 3)),
 ]
