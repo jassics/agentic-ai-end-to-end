@@ -1,7 +1,7 @@
 # Agentic AI, End to End
 
 [![Tests](https://github.com/jassics/agentic-ai-end-to-end/actions/workflows/tests.yml/badge.svg)](https://github.com/jassics/agentic-ai-end-to-end/actions/workflows/tests.yml)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](labs/)
 [![Code licence: MIT](https://img.shields.io/badge/code-MIT-yellow)](LICENSE)
 [![Content licence: CC BY-NC-SA 4.0](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE-CONTENT.md)
@@ -56,7 +56,7 @@ These are simulations. See [Read the results with care](#read-the-results-with-c
 
 ## Learning path
 
-Python 3.9 or later. Run the labs in order from the `labs/` folder.
+Python 3.11 or later. Run the labs in order from the `labs/` folder.
 
 | Step | Lab | You learn | Try next |
 |---|---|---|---|

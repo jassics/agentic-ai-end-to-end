@@ -1,6 +1,6 @@
 # Agentic AI, End to End: labs
 
-Python 3.9+, standard library only. No API keys, no network.
+Python 3.11+, standard library only. No API keys, no network.
 
 ```bash
 python3 lab1_agent_loop.py          # the loop, span by span
