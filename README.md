@@ -1,5 +1,18 @@
 # Agentic AI, End to End
 
+[![Tests](https://github.com/jassics/agentic-ai-end-to-end/actions/workflows/tests.yml/badge.svg)](https://github.com/jassics/agentic-ai-end-to-end/actions/workflows/tests.yml)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue?logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](labs/)
+[![Code licence: MIT](https://img.shields.io/badge/code-MIT-yellow)](LICENSE)
+[![Content licence: CC BY-NC-SA 4.0](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE-CONTENT.md)
+
+[![GitHub stars](https://img.shields.io/github/stars/jassics/agentic-ai-end-to-end?style=social)](https://github.com/jassics/agentic-ai-end-to-end/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/jassics/agentic-ai-end-to-end?style=social)](https://github.com/jassics/agentic-ai-end-to-end/network/members)
+[![Contributors](https://img.shields.io/github/contributors/jassics/agentic-ai-end-to-end)](https://github.com/jassics/agentic-ai-end-to-end/graphs/contributors)
+[![Last commit](https://img.shields.io/github/last-commit/jassics/agentic-ai-end-to-end)](https://github.com/jassics/agentic-ai-end-to-end/commits/main)
+[![Open issues](https://img.shields.io/github/issues/jassics/agentic-ai-end-to-end)](https://github.com/jassics/agentic-ai-end-to-end/issues)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](https://github.com/jassics/agentic-ai-end-to-end/pulls)
+
 **Learn how AI agents work, what they cost, how they break and how to run them safely.**
 Seven Python labs that run offline in minutes. No API key, no packages to install.
 
